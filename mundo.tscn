@@ -1,0 +1,48 @@
+[gd_scene load_steps=8 format=3 uid="uid://58h4xnfhsggh"]
+
+[ext_resource type="Texture2D" uid="uid://bvojphc7jiler" path="res://assets/castle/PNG/1/terrace.png" id="1_6ba58"]
+[ext_resource type="PackedScene" uid="uid://b0oewlivhs8vg" path="res://player.tscn" id="2_lgngo"]
+[ext_resource type="PackedScene" uid="uid://c26rxnts8ad11" path="res://tauro.tscn" id="3_fw4w5"]
+[ext_resource type="AudioStream" uid="uid://bvxgqnrrfp8ou" path="res://assets/sounds/musica de fondo.mp3" id="4_otwa2"]
+
+[sub_resource type="TileSet" id="TileSet_lgngo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fw4w5"]
+size = Vector2(1141, 46)
+
+[sub_resource type="AudioStreamMP3" id="AudioStreamMP3_fw4w5"]
+
+[node name="mundo" type="Node2D"]
+
+[node name="TileMap" type="TileMap" parent="."]
+tile_set = SubResource("TileSet_lgngo")
+format = 2
+
+[node name="Terrace" type="Sprite2D" parent="."]
+position = Vector2(155, 192)
+scale = Vector2(0.30117187, 0.30509257)
+texture = ExtResource("1_6ba58")
+
+[node name="Player" parent="." instance=ExtResource("2_lgngo")]
+position = Vector2(-332, 195)
+
+[node name="Tauro" parent="." instance=ExtResource("3_fw4w5")]
+position = Vector2(410, 185)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(153, 289)
+shape = SubResource("RectangleShape2D_fw4w5")
+
+[node name="musica de fondo" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(1, -3)
+stream = ExtResource("4_otwa2")
+autoplay = true
+
+[node name="game over" type="AudioStreamPlayer2D" parent="musica de fondo"]
+position = Vector2(-117, -123)
+stream = SubResource("AudioStreamMP3_fw4w5")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(156, 187)
